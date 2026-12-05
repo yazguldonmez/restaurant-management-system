@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CarouselController;
@@ -48,4 +49,10 @@ Route::prefix('dashboard')
         Route::get('/user/{id}', [UserController::class, 'show']);
         Route::put('/user/{id}', [UserController::class, 'update']);
         Route::delete('/user/{id}', [UserController::class, 'destroy']);
+
+        Route::get('/menu', [MenuController::class, 'index']);
+        Route::post('/menu', [MenuController::class, 'store']);
+        Route::get('/menu/{id}', [MenuController::class, 'show']);
+        Route::put('/menu/{id}', [MenuController::class, 'update']);
+        Route::delete('/menu/{id}', [MenuController::class, 'destroy']);
     });

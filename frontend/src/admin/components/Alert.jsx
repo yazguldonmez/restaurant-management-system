@@ -2,8 +2,9 @@ import Swal from "sweetalert2"
 
 export default function Alert({
     type = 'message',
-    title = 'Info',
+    title,
     text,
+    width,
     icon = 'info',
     showCancelButton = false,
     confirmButtonText,
@@ -31,6 +32,7 @@ export default function Alert({
             title: title,
             text: text,
             icon: icon,
+            width: width,
             showCancelButton: false,
             showConfirmButton: showConfirmButton,
             buttonText: buttonText,

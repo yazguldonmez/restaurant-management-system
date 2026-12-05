@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import Swal from "sweetalert2";
-import axios from "~/axios";
+import axios from "~/services/axios";
 
 export default function Header({ sidebarStateUpdate, sidebarOpen }) {
 

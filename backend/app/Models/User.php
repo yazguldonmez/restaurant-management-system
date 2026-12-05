@@ -61,6 +61,16 @@ class User extends Authenticatable
 
     public function isAdmin()
     {
-        return $this->roles->contains('name','admin');
+        return $this->roles->contains('name', 'admin');
+    }
+
+    public function hasPermission(string $permission)
+    {
+        $permissions = false;
+
+        foreach ($this->roles as $role) {
+            $permissions = $permissions || $role->permissions->contains('name', $permission);
+        }
+        return $permissions;
     }
 }

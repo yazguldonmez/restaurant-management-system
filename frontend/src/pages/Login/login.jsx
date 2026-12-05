@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from '~/axios'
+import api from '~/services/axios'
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import { useDispatch } from "react-redux";

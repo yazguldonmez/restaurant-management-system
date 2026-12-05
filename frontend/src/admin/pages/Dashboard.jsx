@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import api from '~/axios'
+import api from '~/services/axios'
 
 export default function Dashboard() {
 

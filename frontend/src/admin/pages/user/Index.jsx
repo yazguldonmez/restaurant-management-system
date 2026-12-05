@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Alert from '~/admin/components/Alert'
-import api from '~/axios'
+import api from '~/services/axios'
+import Button from '~/components/Button'
 
 export default function Index() {
 
@@ -218,11 +219,12 @@ export default function Index() {
                                                                 <td>{user.roles?.map(role => role.name).join(', ')}</td>
                                                                 <td>
                                                                     {/* setUserId(user.id); */}
-                                                                    <button type="button" className="btn btn-info btn-sm mr-3" data-toggle="modal" data-target="#userModal" onClick={() => { fetchUser(user.id) }}>
-                                                                        <i className="fas fa-edit mr-1" /> Edit</button>
-                                                                    <button type="button" className="btn btn-danger btn-sm" onClick={() => { deleteUser(user.id) }}>
+                                                                    <Button className="btn-info btn-sm mr-3" 
+                                                                    data-toggle="modal" data-target="#userModal" onClick={() => { fetchUser(user.id) }}>
+                                                                        <i className="fas fa-edit mr-1" /> Edit</Button>
+                                                                    <Button className="btn-danger btn-sm" onClick={() => { deleteUser(user.id) }}>
                                                                         <i className="fas fa-trash mr-1"></i> Delete
-                                                                    </button>
+                                                                    </Button>
                                                                 </td>
                                                             </tr>
                                                         ))}
@@ -254,7 +256,7 @@ export default function Index() {
                             <div className="modal-dialog">
                                 <div className="modal-content">
                                     <div className="modal-header">
-                                        <h5 className="modal-title" id="exampleModalLabel">New message</h5>
+                                        <h5 className="modal-title" id="exampleModalLabel">Add new user</h5>
                                         <button type="button" className="close" data-dismiss="modal" aria-label="Close">
                                             <span aria-hidden="true">&times;</span>
                                         </button>
@@ -298,9 +300,8 @@ export default function Index() {
                                                 ))}
                                             </div>
                                             <div className="modal-footer">
-                                                {console.log('edit butonu için id var mı:', user)}
-                                                <button type="button" className="btn btn-secondary" data-dismiss="modal">Close</button>
-                                                <button type="button" className="btn btn-primary" onClick={() => updateUser(user.id)}>Update</button>
+                                                <Button className="btn-secondary" data-dismiss="modal">Close</Button>
+                                                <Button className="btn-primary" onClick={() => updateUser(user.id)}>Update</Button>
                                             </div>
                                         </form>
                                     </div>

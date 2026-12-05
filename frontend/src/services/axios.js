@@ -1,6 +1,6 @@
 import axios from "axios";
-import {  setAuthenticated } from "./store/auth/authSlice";
-import { store } from "./store/store";
+import {  setAuthenticated } from "../store/auth/authSlice";
+import { store } from "../store/store";
 
 // axios.defaults.withCredentials = true;
 // axios.defaults.withXSRFToken = true;
@@ -19,7 +19,9 @@ instance.interceptors.response.use(
 
         if (error.config.url !== '/api/login') {
             if (error.response?.status === 401) {
-                console.log("User is not logged in.");
+                store.dispatch(setAuthenticated(false))
+            }
+            if (error.response?.status === 419) {
                 store.dispatch(setAuthenticated(false))
             }
             if (error.response?.status === 403) {

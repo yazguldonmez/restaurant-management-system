@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect, } from "react"
-import api from '~/axios'
+import api from '~/services/axios'
 import { NavLink, useParams, useNavigate, useLocation } from "react-router-dom"
 import { useSelector, useDispatch } from 'react-redux'
 import { addToCart } from '~/store/cart/cartSlice'
 import Swal from "sweetalert2"
+import Button from "~/components/Button"
+import Alert from "~/admin/components/Alert"
 
 export default function Menu() {
 
@@ -34,7 +36,7 @@ export default function Menu() {
 
 
     const showAlert = () => {
-        Swal.fire({
+        Alert({
             position: "top-end",
             icon: 'success',
             width: '300px',
@@ -158,7 +160,7 @@ export default function Menu() {
                                             </h6>
                                             {/* {`/menu/${category.slug}/$ */}
                                             <NavLink to={product.slug} >
-                                                <button className="btn cart"
+                                                <Button className="cart"
                                                 // data-toggle="modal"
                                                 // data-target="#cartModal"
                                                 >
@@ -214,7 +216,7 @@ export default function Menu() {
                                                         <g>
                                                         </g>
                                                     </svg>
-                                                </button>
+                                                </Button>
                                             </NavLink>
                                         </div>
                                     </div>
@@ -268,18 +270,23 @@ export default function Menu() {
                                         </div>
                                     )}
                                     <div className="modal-footer">
+                                            <Button
+                                                className="btn-outline-secondary"
+                                                id="minus"
+                                                onClick={decrementQuantity}
+                                                disabled={quantity <= 1}>
+                                                -
+                                            </Button>
+                                            <input className="form-control text-center quantity" type="number" value={quantity} min="1" max="100" readOnly={true} />
+                                            <Button
+                                                className="btn-outline-secondary"
+                                                id="plus"
+                                                onClick={incrementQuantity}>
+                                                +
+                                            </Button>
 
-                                        <button className="btn btn-outline-secondary"
-                                            type="button" id="minus"
-                                            onClick={decrementQuantity}
-                                            disabled={quantity <= 1}
-                                        >-</button>
-                                        <input className="form-control text-center quantity" type="number" value={quantity} min="1" max="100" readOnly={true} />
-                                        <button className="btn btn-outline-secondary" type="button" id="plus" onClick={incrementQuantity}>+</button>
-
-                                        <button type="button"
-                                            className="btn total"
-
+                                        <Button
+                                            className="total"
                                             onClick={() => [dispatch(addToCart({ ...rest, quantity, totalPrice, defaultVariant })), showAlert()]}
                                         >
                                             <svg version="1.1" id="Capa_1" xmlns="http://www .w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" enableBackground="new 0 0 456.029 456.029" xmlSpace="preserve">
@@ -333,7 +340,8 @@ export default function Menu() {
                                                 </g>
                                                 <g>
                                                 </g>
-                                            </svg> <span className="price font-weight-bold">{totalPrice}$</span></button>
+                                            </svg> <span className="price font-weight-bold">{totalPrice}$</span>
+                                        </Button>
                                     </div>
                                 </div>
                             </div>
